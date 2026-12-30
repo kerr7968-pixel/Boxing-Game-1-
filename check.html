@@ -1,0 +1,9 @@
+<!doctype html><body>loading<script src="tf.min.js"></script><script src="pose.min.js"></script><script>
+(async()=>{try{
+await tf.setBackend('cpu')
+let m=await tmPose.load('./model/model.json','./model/metadata.json')
+let c=document.createElement('canvas');c.width=c.height=257
+let p=await m.estimatePose(c),r=await m.predict(p.posenetOutput)
+document.body.textContent=JSON.stringify(r)
+}catch(e){document.body.textContent=e.stack}})()
+</script>
